@@ -1,0 +1,41 @@
+name: Package Test Workflow
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+jobs:
+    tests-plone4:
+        uses: IMIO/gha-workflows/.github/workflows/package-test-legacy.yml@v1
+        with:
+            buildout_config_file: test-4.3.cfg
+            requirements_file: requirements-4.3.txt
+            runner_label: gha-runners-docs-py2
+    tests-current:
+        uses: IMIO/gha-workflows/.github/workflows/package-test-uv.yml@v1
+        strategy:
+            matrix:
+                include:
+                    - python_version: '3.7'
+                      plone_version: '5.2'
+                      uv_version: '0.6.17'
+                      system_dependencies: 'clang'
+                    - python_version: '3.10'
+                      plone_version: '6.0'
+                    - python_version: '3.13'
+                      plone_version: '6.1'
+        with:
+            buildout_config_file: test-${{ matrix.plone_version }}.cfg
+            python_version: ${{ matrix.python_version }}
+            requirements_file: requirements-${{ matrix.plone_version }}.txt
+            runner_label: gha-runners-smartweb
+            system_dependencies: ${{ matrix.system_dependencies || '' }}
+            uv_version: ${{ matrix.uv_version || '0.7.20'}}
+    coverage:
+        uses: IMIO/gha-workflows/.github/workflows/package-test-coverage.yml@v1
+        with:
+            buildout_config_file: test-6.1.cfg
+            python_version: 3.13
+            requirements_file: requirements-6.1.txt
+            runner_label: gha-runners-docs
+            test_command: 'uvx coverage run bin/test -t !robot >> $GITHUB_STEP_SUMMARY'
