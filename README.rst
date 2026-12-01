@@ -68,6 +68,13 @@ Install collective.behavior.internalnumber by adding it to your buildout::
 and then running ``bin/buildout``
 
 
+Versions
+--------
+
+- Version 1.x is for Plone 6.2+ only
+- Version 0.x is for Plone 4/5/6
+
+
 Contribute
 ----------
 
