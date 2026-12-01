@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation  collective.behavior.internalnumber keywords, built on the ui_plone<major>.robot keywords.
-Resource  ui_plone${PLONE_MAJOR}.robot
+Resource  ui_plone6.robot
 
 
 *** Keywords ***
