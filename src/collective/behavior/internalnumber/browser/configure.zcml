@@ -2,7 +2,6 @@
     xmlns="http://namespaces.zope.org/zope"
     xmlns:browser="http://namespaces.zope.org/browser"
     xmlns:plone="http://namespaces.plone.org/plone"
-    xmlns:zcml="http://namespaces.zope.org/zcml"
     i18n_domain="collective.behavior.internalnumber"
     >
 
@@ -12,14 +11,8 @@
       directory="static"
       />
   <include
-      package="plone.app.controlpanel"
-      file="permissions.zcml"
-      zcml:condition="installed plone.app.controlpanel"
-      />
-  <include
       package="Products.CMFPlone.controlpanel"
       file="permissions.zcml"
-      zcml:condition="have plone-60"
       />
 
   <browser:page

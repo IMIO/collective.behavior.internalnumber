@@ -5,8 +5,8 @@ from collective.behavior.internalnumber.browser.settings import get_pt_settings
 from collective.behavior.talcondition.utils import _evaluateExpression
 from plone import api
 from plone.autoform.interfaces import IFormFieldProvider
+from plone.base.utils import safe_text
 from plone.supermodel import model
-from Products.CMFPlone.utils import safe_unicode
 from z3c.form import validator
 from z3c.form import widget
 from zope import component
@@ -18,7 +18,7 @@ from zope.interface import Invalid
 class IInternalNumberBehavior(model.Schema):
 
     internal_number = schema.TextLine(
-        title=_(u"Internal number"),
+        title=_("Internal number"),
         required=False,
     )
 
@@ -40,16 +40,15 @@ def validateIndexValueUniqueness(context, portal_type, index_name, value):
         if brains:
             raise Invalid(
                 _(
-                    u"This value '${value}' is already used in ${obj}",
+                    "This value '${value}' is already used in ${obj}",
                     mapping={
                         "obj": ", ".join(
                             [
-                                '<a href="%s" target="_blank">%s</a>'
-                                % (safe_unicode(b.getURL()), safe_unicode(b.Title))
+                                '<a href="%s" target="_blank">%s</a>' % (safe_text(b.getURL()), safe_text(b.Title))
                                 for b in brains
                             ]
                         ),
-                        "value": safe_unicode(value),
+                        "value": safe_text(value),
                     },
                 )
             )
@@ -59,16 +58,15 @@ def validateIndexValueUniqueness(context, portal_type, index_name, value):
         if len(brains) > 1 or (len(brains) == 1 and brains[0].UID != context.UID()):
             raise Invalid(
                 _(
-                    u"This value '${value}' is already used in ${obj}",
+                    "This value '${value}' is already used in ${obj}",
                     mapping={
                         "obj": ", ".join(
                             [
-                                '<a href="%s" target="_blank">%s</a>'
-                                % (safe_unicode(b.getURL()), safe_unicode(b.Title))
+                                '<a href="%s" target="_blank">%s</a>' % (safe_text(b.getURL()), safe_text(b.Title))
                                 for b in brains
                             ]
                         ),
-                        "value": safe_unicode(value),
+                        "value": safe_text(value),
                     },
                 )
             )
@@ -87,13 +85,10 @@ validator.WidgetValidatorDiscriminators(InternalNumberValidator, field=IInternal
 component.provideAdapter(InternalNumberValidator)
 
 
-# To avoid grokking the package required by plone.directives.form.default_value decorator
-
-
 def internal_number_default(data):
     """Default value of internal_number"""
     if data.view is None or not hasattr(data.view, "portal_type"):
-        return u""
+        return ""
     settings = get_pt_settings(data.view.portal_type)
     ret = _evaluateExpression(
         data.context, settings.get("expr", ""), extra_expr_ctx={"number": settings.get("nb", 0)}, empty_expr_is_true=""

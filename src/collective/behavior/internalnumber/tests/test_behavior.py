@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from collective.behavior.internalnumber import PLONE_VERSION
 from collective.behavior.internalnumber import TYPE_CONFIG
 from collective.behavior.internalnumber.behavior import internal_number_default
 from collective.behavior.internalnumber.behavior import InternalNumberValidator
@@ -29,10 +28,10 @@ class TestBehavior(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": True,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "testtype",
+                    "uniqueness": True,
+                    "default_number": 1,
+                    "default_expression": "number",
                 }
             ],
         )
@@ -51,10 +50,7 @@ class TestBehavior(unittest.TestCase):
     def test_searchabletext_index(self):
         fti = getUtility(IDexterityFTI, name="testtype")
         behaviors = list(fti.behaviors)
-        if PLONE_VERSION < "6.0":
-            behaviors.append("collective.dexteritytextindexer.behavior.IDexterityTextIndexer")
-        else:
-            behaviors.append("plone.textindexer")
+        behaviors.append("plone.textindexer")
         fti._updateProperty("behaviors", tuple(behaviors))
         self.tt1.reindexObject()
         pc = self.portal.portal_catalog
@@ -83,10 +79,10 @@ class TestBehavior(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"glo_bal",
-                    u"uniqueness": False,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "glo_bal",
+                    "uniqueness": False,
+                    "default_number": 1,
+                    "default_expression": "number",
                 }
             ],
         )
@@ -96,10 +92,10 @@ class TestBehavior(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": False,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "testtype",
+                    "uniqueness": False,
+                    "default_number": 1,
+                    "default_expression": "number",
                 }
             ],
         )
@@ -124,10 +120,10 @@ class TestBehavior(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": False,
-                    u"default_number": 1,
-                    u"default_expression": u"python: 'Num: %d' % (number+1)",
+                    "portal_type": "testtype",
+                    "uniqueness": False,
+                    "default_number": 1,
+                    "default_expression": "python: 'Num: %d' % (number+1)",
                 }
             ],
         )

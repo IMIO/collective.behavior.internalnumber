@@ -2,10 +2,12 @@ Changelog
 =========
 
 
-0.5.1 (unreleased)
+1.0.0 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Migrated to Plone 6.2 (Python >= 3.11), Plone 4.3, 5.2, 6.0 and 6.1 support dropped.
+  Native (PEP 420) namespace packages. Dropped the upgrade step to 1001.
+  [chris-adam]
 
 
 0.5.0 (2025-11-25)

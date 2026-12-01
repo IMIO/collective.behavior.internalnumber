@@ -10,9 +10,9 @@ from plone import api
 from plone.app.registry.browser.controlpanel import ControlPanelFormWrapper
 from plone.app.registry.browser.controlpanel import RegistryEditForm
 from plone.autoform.directives import widget
+from plone.base.utils import base_hasattr
 from plone.dexterity.interfaces import IDexterityFTI
 from plone.z3cform import layout
-from Products.CMFPlone.utils import base_hasattr
 from z3c.form import form
 from zope import schema
 from zope.component import getAllUtilitiesRegisteredFor
@@ -26,18 +26,18 @@ from zope.schema.vocabulary import SimpleVocabulary
 
 class IPortalTypeConfigSchema(Interface):
     portal_type = schema.Choice(
-        title=_("Portal type"), vocabulary=u"collective.internalnumber.portaltypevocabulary", required=True
+        title=_("Portal type"), vocabulary="collective.internalnumber.portaltypevocabulary", required=True
     )
     uniqueness = schema.Bool(title=_("Uniqueness"), required=False)
     default_number = schema.Int(
-        title=_(u"Number of next content item"),
-        description=_(u"This value can be used as 'number' variable in tal expression"),
+        title=_("Number of next content item"),
+        description=_("This value can be used as 'number' variable in tal expression"),
         default=1,
     )
     default_expression = schema.TextLine(
         title=_("Default value tal expression"),
         description=_("Elements 'number', 'member', 'context' and 'portal' are available."),
-        default=u"number",
+        default="number",
         required=False,
     )
 
@@ -48,7 +48,7 @@ class IInternalNumberConfig(Interface):
     """
 
     portal_type_config = schema.List(
-        title=_(u"By type configuration"),
+        title=_("By type configuration"),
         value_type=DictRow(title=_("Portal type conf"), schema=IPortalTypeConfigSchema),
     )
 
@@ -74,7 +74,7 @@ def get_settings():
     if ptc is None:
         return settings
     for row in ptc:
-        expr = row["default_expression"] and row["default_expression"] or u""
+        expr = row["default_expression"] and row["default_expression"] or ""
         settings[row["portal_type"]] = {"u": row["uniqueness"], "nb": row["default_number"], "expr": expr}
     return settings
 
@@ -185,7 +185,7 @@ class DxPortalTypesVocabulary(object):
     """Active mail types vocabulary"""
 
     def __call__(self, context):
-        terms = [SimpleTerm("glo_bal", "glo_bal", _(u"Global configuration"))]
+        terms = [SimpleTerm("glo_bal", "glo_bal", _("Global configuration"))]
         ftis = getAllUtilitiesRegisteredFor(IDexterityFTI)
         portal = api.portal.get()
         for fti in ftis:
