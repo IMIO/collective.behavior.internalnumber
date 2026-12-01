@@ -26,4 +26,4 @@ class TestAdapters(unittest.TestCase):
         self.assertIs(internal_number_index(doc)(), common_marker)
 
     def test_searchable_extender(self):
-        self.assertEqual(InternalNumberSearchableExtender(self.tt1)(), u"AA123")
+        self.assertEqual(InternalNumberSearchableExtender(self.tt1)(), "AA123")

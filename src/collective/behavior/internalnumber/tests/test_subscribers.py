@@ -22,27 +22,27 @@ class TestSubscribers(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"glo_bal",
-                    u"uniqueness": False,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "glo_bal",
+                    "uniqueness": False,
+                    "default_number": 1,
+                    "default_expression": "number",
                 },
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": True,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "testtype",
+                    "uniqueness": True,
+                    "default_number": 1,
+                    "default_expression": "number",
                 },
             ],
         )
 
     def test_object_added(self):
-        self.assertDictEqual(get_pt_settings(u"testtype"), {u"u": True, u"nb": 1, "expr": u"number"})
-        self.assertDictEqual(get_pt_settings(u"glo_bal"), {u"u": False, u"nb": 1, "expr": u"number"})
+        self.assertDictEqual(get_pt_settings("testtype"), {"u": True, "nb": 1, "expr": "number"})
+        self.assertDictEqual(get_pt_settings("glo_bal"), {"u": False, "nb": 1, "expr": "number"})
         # test with testtype
         object_added(self.tt1, None)
-        self.assertDictEqual(get_pt_settings(u"testtype"), {u"u": True, u"nb": 2, "expr": u"number"})
-        self.assertDictEqual(get_pt_settings(u"glo_bal"), {u"u": False, u"nb": 1, "expr": u"number"})
+        self.assertDictEqual(get_pt_settings("testtype"), {"u": True, "nb": 2, "expr": "number"})
+        self.assertDictEqual(get_pt_settings("glo_bal"), {"u": False, "nb": 1, "expr": "number"})
 
         class Dummy(object):
             def __init__(self, val=None, pt="unknown"):
@@ -51,14 +51,14 @@ class TestSubscribers(unittest.TestCase):
 
         # test with other type
         object_added(Dummy(val="xxx"), None)
-        self.assertDictEqual(get_pt_settings(u"testtype"), {u"u": True, u"nb": 2, "expr": u"number"})
-        self.assertDictEqual(get_pt_settings(u"glo_bal"), {u"u": False, u"nb": 2, "expr": u"number"})
+        self.assertDictEqual(get_pt_settings("testtype"), {"u": True, "nb": 2, "expr": "number"})
+        self.assertDictEqual(get_pt_settings("glo_bal"), {"u": False, "nb": 2, "expr": "number"})
         # test with empty value
         object_added(Dummy(), None)
-        self.assertDictEqual(get_pt_settings(u"testtype"), {u"u": True, u"nb": 2, "expr": u"number"})
-        self.assertDictEqual(get_pt_settings(u"glo_bal"), {u"u": False, u"nb": 2, "expr": u"number"})
+        self.assertDictEqual(get_pt_settings("testtype"), {"u": True, "nb": 2, "expr": "number"})
+        self.assertDictEqual(get_pt_settings("glo_bal"), {"u": False, "nb": 2, "expr": "number"})
         # test with empty config
         api.portal.set_registry_record(TYPE_CONFIG, [])
         object_added(Dummy(self.tt1), None)
-        self.assertDictEqual(get_pt_settings(u"testtype"), {})
-        self.assertDictEqual(get_pt_settings(u"glo_bal"), {})
+        self.assertDictEqual(get_pt_settings("testtype"), {})
+        self.assertDictEqual(get_pt_settings("glo_bal"), {})

@@ -18,7 +18,7 @@ from zope.interface import Invalid
 class IInternalNumberBehavior(model.Schema):
 
     internal_number = schema.TextLine(
-        title=_(u"Internal number"),
+        title=_("Internal number"),
         required=False,
     )
 
@@ -40,12 +40,11 @@ def validateIndexValueUniqueness(context, portal_type, index_name, value):
         if brains:
             raise Invalid(
                 _(
-                    u"This value '${value}' is already used in ${obj}",
+                    "This value '${value}' is already used in ${obj}",
                     mapping={
                         "obj": ", ".join(
                             [
-                                '<a href="%s" target="_blank">%s</a>'
-                                % (safe_text(b.getURL()), safe_text(b.Title))
+                                '<a href="%s" target="_blank">%s</a>' % (safe_text(b.getURL()), safe_text(b.Title))
                                 for b in brains
                             ]
                         ),
@@ -59,12 +58,11 @@ def validateIndexValueUniqueness(context, portal_type, index_name, value):
         if len(brains) > 1 or (len(brains) == 1 and brains[0].UID != context.UID()):
             raise Invalid(
                 _(
-                    u"This value '${value}' is already used in ${obj}",
+                    "This value '${value}' is already used in ${obj}",
                     mapping={
                         "obj": ", ".join(
                             [
-                                '<a href="%s" target="_blank">%s</a>'
-                                % (safe_text(b.getURL()), safe_text(b.Title))
+                                '<a href="%s" target="_blank">%s</a>' % (safe_text(b.getURL()), safe_text(b.Title))
                                 for b in brains
                             ]
                         ),
@@ -90,7 +88,7 @@ component.provideAdapter(InternalNumberValidator)
 def internal_number_default(data):
     """Default value of internal_number"""
     if data.view is None or not hasattr(data.view, "portal_type"):
-        return u""
+        return ""
     settings = get_pt_settings(data.view.portal_type)
     ret = _evaluateExpression(
         data.context, settings.get("expr", ""), extra_expr_ctx={"number": settings.get("nb", 0)}, empty_expr_is_true=""

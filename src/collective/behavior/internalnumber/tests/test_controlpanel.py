@@ -24,10 +24,10 @@ class TestControlPanel(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": True,
-                    u"default_number": 7,
-                    u"default_expression": u"string:N${number}",
+                    "portal_type": "testtype",
+                    "uniqueness": True,
+                    "default_number": 7,
+                    "default_expression": "string:N${number}",
                 }
             ],
         )

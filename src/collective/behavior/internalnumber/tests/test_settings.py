@@ -26,16 +26,16 @@ class TestSettings(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"glo_bal",
-                    u"uniqueness": False,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "glo_bal",
+                    "uniqueness": False,
+                    "default_number": 1,
+                    "default_expression": "number",
                 },
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": True,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "testtype",
+                    "uniqueness": True,
+                    "default_number": 1,
+                    "default_expression": "number",
                 },
             ],
         )
@@ -44,26 +44,26 @@ class TestSettings(unittest.TestCase):
         self.assertDictEqual(
             get_settings(),
             {
-                u"glo_bal": {u"u": False, u"nb": 1, "expr": u"number"},
-                u"testtype": {u"u": True, u"nb": 1, "expr": u"number"},
+                "glo_bal": {"u": False, "nb": 1, "expr": "number"},
+                "testtype": {"u": True, "nb": 1, "expr": "number"},
             },
         )
 
     def test_get_pt_settings(self):
-        self.assertDictEqual(get_pt_settings("testtype"), {u"u": True, u"nb": 1, "expr": u"number"})
-        self.assertDictEqual(get_pt_settings("unknown"), {u"u": False, u"nb": 1, "expr": u"number"})
+        self.assertDictEqual(get_pt_settings("testtype"), {"u": True, "nb": 1, "expr": "number"})
+        self.assertDictEqual(get_pt_settings("unknown"), {"u": False, "nb": 1, "expr": "number"})
         api.portal.set_registry_record(
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"glo_bal",
-                    u"uniqueness": False,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "glo_bal",
+                    "uniqueness": False,
+                    "default_number": 1,
+                    "default_expression": "number",
                 }
             ],
         )
-        self.assertDictEqual(get_pt_settings("testtype"), {u"u": False, u"nb": 1, "expr": u"number"})
+        self.assertDictEqual(get_pt_settings("testtype"), {"u": False, "nb": 1, "expr": "number"})
 
     def test_DxPortalTypesVocabulary(self):
         voc_list = [(t.value, t.title) for t in DxPortalTypesVocabulary()(self.portal)]
@@ -83,9 +83,9 @@ class TestSettings(unittest.TestCase):
         self.assertEqual(voc_list, res)
 
     def test_increment_nb_for(self):
-        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": u"number", "nb": 1, "u": True})
+        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": "number", "nb": 1, "u": True})
         self.assertEqual(increment_nb_for(self.tt1), 2)
-        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": u"number", "nb": 2, "u": True})
+        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": "number", "nb": 2, "u": True})
         # glo_bal
         settings = get_settings()
         settings.pop(self.tt1.portal_type)
@@ -93,11 +93,11 @@ class TestSettings(unittest.TestCase):
         self.assertEqual(increment_nb_for(self.tt1), 2)
 
     def test_decrement_nb_for(self):
-        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": u"number", "nb": 1, "u": True})
+        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": "number", "nb": 1, "u": True})
         self.assertEqual(increment_nb_for(self.tt1), 2)
-        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": u"number", "nb": 2, "u": True})
+        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": "number", "nb": 2, "u": True})
         self.assertEqual(decrement_nb_for(self.tt1), 1)
-        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": u"number", "nb": 1, "u": True})
+        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": "number", "nb": 1, "u": True})
         # glo_bal
         settings = get_settings()
         settings.pop(self.tt1.portal_type)
@@ -109,9 +109,9 @@ class TestSettings(unittest.TestCase):
 
     def test_decrement_if_last_nb(self):
         self.tt1.internal_number = 1
-        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": u"number", "nb": 1, "u": True})
+        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": "number", "nb": 1, "u": True})
         self.assertEqual(increment_nb_for(self.tt1), 2)
-        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": u"number", "nb": 2, "u": True})
+        self.assertEqual(get_pt_settings(self.tt1.portal_type), {"expr": "number", "nb": 2, "u": True})
         # change tt1 internal_number is not the last, not decremented
         self.tt1.internal_number = 3
         self.assertIsNone(decrement_if_last_nb(self.tt1))
@@ -125,13 +125,13 @@ class TestSettings(unittest.TestCase):
         self.assertEqual(self.tt1.internal_number, "AA123")
         settings = get_settings()
         settings[self.tt1.portal_type]["nb"] = 124
-        settings[self.tt1.portal_type]["expr"] = u"string:AA${number}"
+        settings[self.tt1.portal_type]["expr"] = "string:AA${number}"
         set_settings(settings)
         self.assertEqual(decrement_if_last_nb(self.tt1), 123)
         # glo_bal
         settings.pop(self.tt1.portal_type)
         settings["glo_bal"]["nb"] = 111
-        settings["glo_bal"]["expr"] = u"string:AA${number}"
+        settings["glo_bal"]["expr"] = "string:AA${number}"
         set_settings(settings)
         self.tt1.internal_number = "AA110"
         self.assertEqual(decrement_if_last_nb(self.tt1), 110)

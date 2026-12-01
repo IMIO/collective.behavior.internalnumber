@@ -62,10 +62,10 @@ class RobotLayer(CollectiveBehaviorInternalnumberLayer):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": True,
-                    u"default_number": 5,
-                    u"default_expression": u"string:TT-${number}",
+                    "portal_type": "testtype",
+                    "uniqueness": True,
+                    "default_number": 5,
+                    "default_expression": "string:TT-${number}",
                 }
             ],
         )

@@ -28,10 +28,10 @@ class TestBehavior(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": True,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "testtype",
+                    "uniqueness": True,
+                    "default_number": 1,
+                    "default_expression": "number",
                 }
             ],
         )
@@ -79,10 +79,10 @@ class TestBehavior(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"glo_bal",
-                    u"uniqueness": False,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "glo_bal",
+                    "uniqueness": False,
+                    "default_number": 1,
+                    "default_expression": "number",
                 }
             ],
         )
@@ -92,10 +92,10 @@ class TestBehavior(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": False,
-                    u"default_number": 1,
-                    u"default_expression": u"number",
+                    "portal_type": "testtype",
+                    "uniqueness": False,
+                    "default_number": 1,
+                    "default_expression": "number",
                 }
             ],
         )
@@ -120,10 +120,10 @@ class TestBehavior(unittest.TestCase):
             TYPE_CONFIG,
             [
                 {
-                    u"portal_type": u"testtype",
-                    u"uniqueness": False,
-                    u"default_number": 1,
-                    u"default_expression": u"python: 'Num: %d' % (number+1)",
+                    "portal_type": "testtype",
+                    "uniqueness": False,
+                    "default_number": 1,
+                    "default_expression": "python: 'Num: %d' % (number+1)",
                 }
             ],
         )
