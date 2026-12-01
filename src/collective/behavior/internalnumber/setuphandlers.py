@@ -27,7 +27,7 @@ def post_install(context):
         try:
             registry[TYPE_CONFIG] = []
         except ConnectionStateError:
-            logger.warn("!!!Failed to set registry config to []!!!")
+            logger.warning("!!!Failed to set registry config to []!!!")
             registry.records[TYPE_CONFIG].field.value_type = None
 
 

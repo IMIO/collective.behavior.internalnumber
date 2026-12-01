@@ -10,9 +10,9 @@ from plone import api
 from plone.app.registry.browser.controlpanel import ControlPanelFormWrapper
 from plone.app.registry.browser.controlpanel import RegistryEditForm
 from plone.autoform.directives import widget
+from plone.base.utils import base_hasattr
 from plone.dexterity.interfaces import IDexterityFTI
 from plone.z3cform import layout
-from Products.CMFPlone.utils import base_hasattr
 from z3c.form import form
 from zope import schema
 from zope.component import getAllUtilitiesRegisteredFor

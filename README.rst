@@ -71,9 +71,8 @@ and then running ``bin/buildout``
 Contribute
 ----------
 
-- Issue Tracker: https://github.com/collective/collective.behavior.internalnumber/issues
-- Source Code: https://github.com/collective/collective.behavior.internalnumber
-- Documentation: https://docs.plone.org/foo/bar
+- Issue Tracker: https://github.com/IMIO/collective.behavior.internalnumber/issues
+- Source Code: https://github.com/IMIO/collective.behavior.internalnumber
 
 
 License

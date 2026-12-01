@@ -5,8 +5,8 @@ from collective.behavior.internalnumber.browser.settings import get_pt_settings
 from collective.behavior.talcondition.utils import _evaluateExpression
 from plone import api
 from plone.autoform.interfaces import IFormFieldProvider
+from plone.base.utils import safe_text
 from plone.supermodel import model
-from Products.CMFPlone.utils import safe_unicode
 from z3c.form import validator
 from z3c.form import widget
 from zope import component
@@ -45,11 +45,11 @@ def validateIndexValueUniqueness(context, portal_type, index_name, value):
                         "obj": ", ".join(
                             [
                                 '<a href="%s" target="_blank">%s</a>'
-                                % (safe_unicode(b.getURL()), safe_unicode(b.Title))
+                                % (safe_text(b.getURL()), safe_text(b.Title))
                                 for b in brains
                             ]
                         ),
-                        "value": safe_unicode(value),
+                        "value": safe_text(value),
                     },
                 )
             )
@@ -64,11 +64,11 @@ def validateIndexValueUniqueness(context, portal_type, index_name, value):
                         "obj": ", ".join(
                             [
                                 '<a href="%s" target="_blank">%s</a>'
-                                % (safe_unicode(b.getURL()), safe_unicode(b.Title))
+                                % (safe_text(b.getURL()), safe_text(b.Title))
                                 for b in brains
                             ]
                         ),
-                        "value": safe_unicode(value),
+                        "value": safe_text(value),
                     },
                 )
             )
@@ -85,9 +85,6 @@ class InternalNumberValidator(validator.SimpleFieldValidator):
 
 validator.WidgetValidatorDiscriminators(InternalNumberValidator, field=IInternalNumberBehavior["internal_number"])
 component.provideAdapter(InternalNumberValidator)
-
-
-# To avoid grokking the package required by plone.directives.form.default_value decorator
 
 
 def internal_number_default(data):

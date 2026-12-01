@@ -11,16 +11,11 @@ from plone.app.testing import PLONE_FIXTURE
 from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
+from plone.testing.zope import WSGI_SERVER_FIXTURE
 from zope.component import provideAdapter
 
 import collective.behavior.internalnumber
 import transaction
-
-
-try:
-    from plone.testing.zope import WSGI_SERVER_FIXTURE as SERVER_FIXTURE
-except ImportError:  # Plone 4
-    from plone.testing.z2 import ZSERVER_FIXTURE as SERVER_FIXTURE
 
 
 class CollectiveBehaviorInternalnumberLayer(PloneSandboxLayer):
@@ -81,7 +76,7 @@ ROBOT_FIXTURE = RobotLayer()
 
 
 COLLECTIVE_BEHAVIOR_INTERNALNUMBER_ACCEPTANCE_TESTING = FunctionalTesting(
-    bases=(ROBOT_FIXTURE, REMOTE_LIBRARY_BUNDLE_FIXTURE, SERVER_FIXTURE),
+    bases=(ROBOT_FIXTURE, REMOTE_LIBRARY_BUNDLE_FIXTURE, WSGI_SERVER_FIXTURE),
     name="CollectiveBehaviorInternalnumberLayer:AcceptanceTesting",
 )
 ACCEPTANCE = COLLECTIVE_BEHAVIOR_INTERNALNUMBER_ACCEPTANCE_TESTING

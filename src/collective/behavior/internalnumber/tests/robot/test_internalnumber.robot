@@ -25,7 +25,7 @@ A used internal number is refused
     I fill the test type form  Duplicate  AA123
     Save the form
     The internal number field has the error  is already used in
-    Page should contain link  My content
+    The internal number field has the error  My content
 
 An item keeps its own internal number on edit
     Go to  ${PLONE_URL}/tt1/edit

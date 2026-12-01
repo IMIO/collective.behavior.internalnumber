@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Setup tests for this package."""
-from collective.behavior.internalnumber import PLONE_VERSION
 from collective.behavior.internalnumber import TYPE_CONFIG
 from collective.behavior.internalnumber.testing import COLLECTIVE_BEHAVIOR_INTERNALNUMBER_INTEGRATION_TESTING
 from plone import api
+from plone.base.utils import get_installer
 from zope.schema._bootstrapinterfaces import WrongType
 
 import unittest
@@ -11,14 +11,8 @@ import unittest
 
 class CommonSetup:  # noqa
     def set_installer(self):
-        if PLONE_VERSION >= "5.1":
-            from Products.CMFPlone.utils import get_installer  # noqa
-
-            self.installer = get_installer(self.portal, self.layer["request"])
-            self.ipi = self.installer.is_product_installed
-        else:
-            self.installer = api.portal.get_tool("portal_quickinstaller")  # noqa
-            self.ipi = self.installer.isProductInstalled
+        self.installer = get_installer(self.portal, self.layer["request"])
+        self.ipi = self.installer.is_product_installed
 
 
 class TestSetup(unittest.TestCase, CommonSetup):
@@ -62,10 +56,7 @@ class TestUninstall(unittest.TestCase, CommonSetup):
     def setUp(self):
         self.portal = self.layer["portal"]
         self.set_installer()
-        if PLONE_VERSION >= "5.1":
-            self.installer.uninstall_product("collective.behavior.internalnumber")
-        else:
-            self.installer.uninstallProducts(["collective.behavior.internalnumber"])
+        self.installer.uninstall_product("collective.behavior.internalnumber")
 
     def test_product_uninstalled(self):
         """Test if collective.behavior.internalnumber is cleanly uninstalled."""

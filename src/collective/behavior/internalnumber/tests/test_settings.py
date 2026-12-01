@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-from collective.behavior.internalnumber import PLONE_VERSION
 from collective.behavior.internalnumber import TYPE_CONFIG
 from collective.behavior.internalnumber.browser.settings import decrement_if_last_nb
 from collective.behavior.internalnumber.browser.settings import decrement_nb_for
@@ -68,35 +67,19 @@ class TestSettings(unittest.TestCase):
 
     def test_DxPortalTypesVocabulary(self):
         voc_list = [(t.value, t.title) for t in DxPortalTypesVocabulary()(self.portal)]
-        if PLONE_VERSION == "4.3":
-            res = [("glo_bal", u"Global configuration"), ("testtype", u"Test type")]
-        elif PLONE_VERSION == "5.2":
-            res = [
-                ("Collection", "Collection"),
-                ("Event", "Event"),
-                ("File", "File"),
-                ("Folder", "Folder"),
-                ("glo_bal", "Global configuration"),
-                ("Image", "Image"),
-                ("Link", "Link"),
-                ("News Item", "News Item"),
-                ("Document", "Page"),
-                ("testtype", "Test type"),
-            ]
-        elif PLONE_VERSION > "5.2":
-            res = [
-                ("Collection", "Collection"),
-                ("Event", "Event"),
-                ("File", "File"),
-                ("Folder", "Folder"),
-                ("glo_bal", "Global configuration"),
-                ("Image", "Image"),
-                ("Link", "Link"),
-                ("News Item", "News Item"),
-                ("Document", "Page"),
-                ("Plone Site", "Plone Site"),
-                ("testtype", "Test type"),
-            ]
+        res = [
+            ("Collection", "Collection"),
+            ("Event", "Event"),
+            ("File", "File"),
+            ("Folder", "Folder"),
+            ("glo_bal", "Global configuration"),
+            ("Image", "Image"),
+            ("Link", "Link"),
+            ("News Item", "News Item"),
+            ("Document", "Page"),
+            ("Plone Site", "Plone Site"),
+            ("testtype", "Test type"),
+        ]
         self.assertEqual(voc_list, res)
 
     def test_increment_nb_for(self):

@@ -1,6 +1,5 @@
 [report]
 include =
-    src/collective/*
+    src/collective/behavior/internalnumber/*
 omit =
     */test*
-    */upgrades/*
