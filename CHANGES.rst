@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-1.0.0 (unreleased)
+1.0.0 (2026-12-01)
 ------------------
 
 - Migrated to Plone 6.2 (Python >= 3.11), Plone 4.3, 5.2, 6.0 and 6.1 support dropped.
